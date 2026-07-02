@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  sys_admin
+  dept_user
+  dept_admin
+  ppm_user
+  ppm_admin
+}
+
+model User {
+  id          String   @id @map("_id") @default(auto()) @db.ObjectId
+  empNo       String   @unique
+  password    String
+  empName     String
+  dept        String
+  designation String
+  role        UserRole
+  active      Boolean  @default(true)
+  isFirstLogin Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EquipmentMaster {
+  id           String   @id @map("_id") @default(auto()) @db.ObjectId
+  shopCode     String
+  shopDesc     String
+  eqptCode     String   @unique
+  eqptName     String
+  subEqptCode  String
+  subEqptName  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model DelayData {
+  id                 String   @id @map("_id") @default(auto()) @db.ObjectId
+  shopCode           String
+  shopDesc           String
+  eqptCode           String
+  eqptName           String
+  subEqptCode        String
+  subEqptName        String
+  agency             String
+  delayFrom          DateTime
+  delayUpto          DateTime
+  delayDuration      Float
+  delayDesc          String
+  enteredBy          String
+  enteredByName      String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
